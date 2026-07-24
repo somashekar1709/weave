@@ -1,0 +1,18 @@
+{
+  "name": "weave-backend",
+  "version": "1.0.0",
+  "description": "Weave music app backend - Express + lowdb (file-based JSON datastore)",
+  "main": "src/server.js",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node src/server.js",
+    "seed": "node src/db/seed.js",
+    "link-audio": "node src/db/linkAudio.js",
+    "download-telugu": "node downloadTeluguSongs.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2",
+    "cors": "^2.8.5",
+    "uuid": "^9.0.1"
+  }
+}

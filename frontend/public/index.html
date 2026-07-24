@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Weave — Music, Merged</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+
+<!-- ============ LOGIN GATE ============ -->
+<div class="login-gate" id="loginGate">
+  <div class="login-card">
+    <div class="brand" style="justify-content:center; padding-bottom:22px;">
+      <div class="brand-mark">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M4 14C4 14 7 8 12 8C17 8 20 14 20 14" stroke="white" stroke-width="2" stroke-linecap="round"/><path d="M4 10C4 10 7 4 12 4C17 4 20 10 20 10" stroke="white" stroke-width="2" stroke-linecap="round" opacity="0.5"/></svg>
+      </div>
+      <div class="brand-name">Weave</div>
+    </div>
+    <div class="login-sub">This is a demo backend with real seeded listening data. Pick a profile to continue — no password needed in this prototype.</div>
+    <div class="login-list" id="loginList">
+      <div class="login-loading">Loading profiles…</div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ APP SHELL ============ -->
+<div class="app" id="app" style="display:none;">
+  <!-- ============ SIDEBAR ============ -->
+  <div class="sidebar">
+    <div class="brand">
+      <div class="brand-mark">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M4 14C4 14 7 8 12 8C17 8 20 14 20 14" stroke="white" stroke-width="2" stroke-linecap="round"/><path d="M4 10C4 10 7 4 12 4C17 4 20 10 20 10" stroke="white" stroke-width="2" stroke-linecap="round" opacity="0.5"/></svg>
+      </div>
+      <div class="brand-name">Weave</div>
+    </div>
+
+    <div class="nav-group">
+      <div class="nav-item active" data-view="home">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3l9 8h-2v9h-6v-6H11v6H5v-9H3l9-8z"/></svg>
+        Home
+      </div>
+      <div class="nav-item" data-view="search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        Search
+      </div>
+      <div class="nav-item" data-view="library">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h12M3 12h12M3 18h6"/><circle cx="19" cy="17" r="2"/><path d="M19 17V6l3 1"/></svg>
+        Your Library
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="nav-group">
+      <div class="nav-item feature" data-view="sync">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 12c0-3 2-5 5-5M18 12c0-3-2-5-5-5M6 12c0 3 2 5 5 5M18 12c0 3-2 5-5 5M3 12h4M17 12h4"/></svg>
+        Sonic Sync
+        <span class="pulse"></span>
+      </div>
+      <div class="nav-item feature studio-nav" data-view="studio">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12h3l2-7 4 14 4-14 2 7h3"/></svg>
+        Sonic Studio & AI DJ
+        <span class="pulse glow-cyan"></span>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="nav-group" style="flex:1; overflow:hidden; display:flex; flex-direction:column;">
+      <div class="nav-label">Your Playlists</div>
+      <div class="playlist-list" id="playlistList"></div>
+    </div>
+
+    <div class="divider"></div>
+    <div class="nav-item" id="switchUserBtn" style="color:var(--text-faint);">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+      Switch profile
+    </div>
+  </div>
+
+  <!-- ============ MAIN ============ -->
+  <div class="main" id="mainScroll">
+
+    <!-- ---- HOME VIEW ---- -->
+    <div class="view active" id="view-home">
+      <div class="topbar">
+        <div class="nav-arrows">
+          <button><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M15 18l-6-6 6-6"/></svg></button>
+          <button><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 18l6-6-6-6"/></svg></button>
+        </div>
+        <div class="profile-pill"><div class="avatar" id="topbarAvatar"></div> <span id="topbarName"></span></div>
+      </div>
+
+      <div class="hero-greeting" id="heroGreeting">Good evening</div>
+
+      <div class="section">
+        <div class="section-head">
+          <div><div class="section-title">Recently played</div></div>
+        </div>
+        <div class="card-row" id="recentRow"><div class="card-skel-row"></div></div>
+      </div>
+
+      <div class="section">
+        <div class="section-head">
+          <div>
+            <div class="section-title">Your playlists</div>
+          </div>
+        </div>
+        <div class="card-row" id="homePlaylistRow"></div>
+      </div>
+
+      <div class="section">
+        <div class="section-head">
+          <div>
+            <div class="section-title">Telugu Hits & Melodies 🎵</div>
+            <div class="section-sub">Popular Telugu songs, classics & film soundtracks</div>
+          </div>
+        </div>
+        <div class="card-row" id="teluguRow"></div>
+      </div>
+
+      <div class="section">
+        <div class="section-head">
+          <div>
+            <div class="section-title" id="madeForTitle">Made for you</div>
+            <div class="section-sub">Pulled from your most-played genres</div>
+          </div>
+        </div>
+        <div class="card-row" id="madeForRow"></div>
+      </div>
+
+      <div class="section">
+        <div class="section-head">
+          <div>
+            <div class="section-title">All Catalog Tracks</div>
+            <div class="section-sub">Explore all tracks in the database</div>
+          </div>
+        </div>
+        <div class="card-row" id="allTracksRow"></div>
+      </div>
+
+      <div class="section" style="padding-bottom:40px;" id="blendSection" style="display:none;">
+        <div class="section-head">
+          <div>
+            <div class="section-title">Your Sonic Sync history</div>
+            <div class="section-sub">Past blends with friends</div>
+          </div>
+        </div>
+        <div class="card-row" id="blendHistoryRow"></div>
+      </div>
+    </div>
+
+    <!-- ---- SEARCH VIEW ---- -->
+    <div class="view" id="view-search">
+      <div class="section" style="padding-top:24px;">
+        <div class="search-bar-wrap" style="margin-bottom:24px; position:relative;">
+          <input type="text" id="searchInput" class="search-input" placeholder="Search by song title, artist, or genre (e.g. Suvvi, Sid Sriram, Telugu)..." autocomplete="off" style="width:100%; padding:14px 20px 14px 48px; border-radius:30px; background:var(--panel-1); border:1px solid var(--line); color:var(--text); font-size:15px; outline:none; transition:all 0.2s ease;">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="position:absolute; left:18px; top:50%; transform:translateY(-50%); width:20px; height:20px; color:var(--text-dim);"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </div>
+
+        <div id="searchResultsSection" style="display:none; margin-bottom:30px;">
+          <div class="section-title" style="margin-bottom:12px;" id="searchResultsTitle">Search Results</div>
+          <div class="track-table" id="searchResultsTable" style="padding:0;"></div>
+        </div>
+
+        <div class="section-title" style="margin-bottom:18px;">Browse by genre</div>
+        <div class="card-row" id="genreRow" style="grid-auto-columns:1fr; grid-template-columns:repeat(5,1fr); display:grid; grid-auto-flow:row;"></div>
+        <div id="genreResults" style="margin-top:30px;"></div>
+      </div>
+    </div>
+
+    <!-- ---- LIBRARY VIEW ---- -->
+    <div class="view" id="view-library">
+      <div class="section" style="padding-top:24px;">
+        <div class="section-title" style="margin-bottom:4px;">Your Library</div>
+        <div class="section-sub" style="margin-bottom:22px;">Playlists and liked songs</div>
+        <div id="libraryPlaylists"></div>
+        <div class="section-title" style="margin:26px 0 10px; font-size:16px;">Liked Songs</div>
+        <div class="track-table" id="libraryLikedTable" style="padding:0;"></div>
+      </div>
+    </div>
+
+    <!-- ---- SONIC SYNC VIEW ---- -->
+    <div class="view" id="view-sync">
+      <div class="sync-view active">
+        <div class="sync-header">
+          <div class="sync-eyebrow"><span class="dot"></span> Sonic Sync — Live Taste Blending</div>
+          <div class="sync-title">Merge your sound with someone else's, in real time.</div>
+          <div class="sync-desc" id="syncDesc">Pick a friend. Weave analyzes both your listening histories — genres, tempo, energy, mood — and generates a hybrid playlist that exists nowhere else: built only for the two of you, only right now. This runs on a real matching algorithm over your actual play history, not random numbers.</div>
+        </div>
+
+        <div class="sync-people">
+          <div class="person-card you">
+            <div class="person-avatar" id="youAvatar" style="background:linear-gradient(135deg,#3DDC97,#2BAF7A); color:#06140D;"></div>
+            <div class="person-name" id="youName">You</div>
+            <div class="person-tag" id="youTag">—</div>
+          </div>
+          <div class="swap-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 3l4 4-4 4M20 7H4M8 21l-4-4 4-4M4 17h16"/></svg>
+          </div>
+          <div class="person-card selectable" id="selectedFriendCard">
+            <div class="person-avatar" id="selectedFriendAvatar" style="background:linear-gradient(135deg,#FF6B5B,#C4493A); color:#1A0805;"></div>
+            <div class="person-name" id="selectedFriendName">—</div>
+            <div class="person-tag" id="selectedFriendTag">—</div>
+          </div>
+        </div>
+
+        <div class="friend-picker" id="friendPicker"></div>
+
+        <div class="sync-cta-wrap">
+          <button class="sync-cta" id="syncBtn" disabled>
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M13 2L3 14h7l-1 8 10-12h-7l1-8z"/></svg>
+            <span id="syncBtnLabel">Run Sonic Sync</span>
+          </button>
+        </div>
+
+        <div class="weave-stage" id="weaveStage">
+          <div class="weave-canvas-wrap">
+            <canvas id="weaveCanvas"></canvas>
+          </div>
+          <div class="weave-labels">
+            <span>YOUR SIGNAL</span>
+            <span>WEAVE POINT</span>
+            <span id="friendSignalLabel">FRIEND'S SIGNAL</span>
+          </div>
+          <div class="match-readout">
+            <div class="match-stat">
+              <div class="match-num green" id="statTempo">—</div>
+              <div class="match-label">Tempo Overlap</div>
+            </div>
+            <div class="match-stat">
+              <div class="match-num" id="statMatch">—</div>
+              <div class="match-label">Taste Match</div>
+            </div>
+            <div class="match-stat">
+              <div class="match-num coral" id="statMood">—</div>
+              <div class="match-label">Mood Sync</div>
+            </div>
+          </div>
+          <div class="shared-genres" id="sharedGenres"></div>
+        </div>
+
+        <div class="hybrid-playlist" id="hybridPlaylist">
+          <div class="hybrid-head">
+            <div class="hybrid-art">✦</div>
+            <div>
+              <div class="hybrid-title" id="hybridTitle">Blend</div>
+              <div class="hybrid-sub" id="hybridSub">Generated just now</div>
+            </div>
+          </div>
+          <div class="hybrid-tracks" id="hybridTracks"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ---- SONIC STUDIO VIEW ---- -->
+    <div class="view" id="view-studio">
+      <div class="section" style="padding-top:24px;">
+        <div class="sync-eyebrow" style="margin-bottom:8px;"><span class="dot glow-cyan"></span> Real-time Audio Engine & AI Mood Synthesizer</div>
+        <div class="section-title" style="font-size:28px; margin-bottom:6px;">Sonic Studio & AI Mood DJ</div>
+        <div class="section-sub" style="margin-bottom:24px;">Live spectrum visualization, 5-band parametric EQ, and AI-driven mood set generation.</div>
+
+        <!-- Studio Grid Layout -->
+        <div class="studio-grid">
+          <!-- Live Audio Spectrum Visualizer -->
+          <div class="studio-card visualizer-card">
+            <div class="studio-card-head">
+              <div class="studio-card-title">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12h3l2-7 4 14 4-14 2 7h3"/></svg>
+                Real-Time Spectrum Visualizer
+              </div>
+              <div class="vis-mode-toggle">
+                <button class="vis-btn active" id="visModeBars">Bars</button>
+                <button class="vis-btn" id="visModeWave">Waveform</button>
+              </div>
+            </div>
+            <div class="canvas-container">
+              <canvas id="studioCanvas"></canvas>
+            </div>
+          </div>
+
+          <!-- Interactive 5-Band Equalizer -->
+          <div class="studio-card eq-card">
+            <div class="studio-card-head">
+              <div class="studio-card-title">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg>
+                5-Band Hardware Equalizer
+              </div>
+              <div class="eq-presets" id="eqPresets">
+                <button class="preset-pill active" data-preset="Flat">Flat</button>
+                <button class="preset-pill" data-preset="Bass Boost">Bass Boost</button>
+                <button class="preset-pill" data-preset="Vocal Clarity">Vocal</button>
+                <button class="preset-pill" data-preset="Electronic">Electronic</button>
+                <button class="preset-pill" data-preset="Chill">Chill</button>
+              </div>
+            </div>
+            <div class="eq-sliders-wrap">
+              <div class="eq-band">
+                <span class="eq-db" id="eqDb0">0dB</span>
+                <input type="range" class="eq-slider" id="eqSlider0" min="-12" max="12" value="0">
+                <span class="eq-freq">60Hz</span>
+                <span class="eq-label">Sub</span>
+              </div>
+              <div class="eq-band">
+                <span class="eq-db" id="eqDb1">0dB</span>
+                <input type="range" class="eq-slider" id="eqSlider1" min="-12" max="12" value="0">
+                <span class="eq-freq">250Hz</span>
+                <span class="eq-label">Bass</span>
+              </div>
+              <div class="eq-band">
+                <span class="eq-db" id="eqDb2">0dB</span>
+                <input type="range" class="eq-slider" id="eqSlider2" min="-12" max="12" value="0">
+                <span class="eq-freq">1kHz</span>
+                <span class="eq-label">Mid</span>
+              </div>
+              <div class="eq-band">
+                <span class="eq-db" id="eqDb3">0dB</span>
+                <input type="range" class="eq-slider" id="eqSlider3" min="-12" max="12" value="0">
+                <span class="eq-freq">4kHz</span>
+                <span class="eq-label">High-Mid</span>
+              </div>
+              <div class="eq-band">
+                <span class="eq-db" id="eqDb4">0dB</span>
+                <input type="range" class="eq-slider" id="eqSlider4" min="-12" max="12" value="0">
+                <span class="eq-freq">12kHz</span>
+                <span class="eq-label">Treble</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sonic Mood Flow AI DJ Controls -->
+        <div class="studio-card mood-card" style="margin-top:24px;">
+          <div class="studio-card-head">
+            <div class="studio-card-title">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm0 18a8 8 0 1 1 8-8 8 8 0 0 1-8 8z"/><circle cx="12" cy="12" r="3"/></svg>
+              Sonic Mood Flow AI DJ
+            </div>
+            <div class="section-sub">Synthesize custom sets by target acoustic vectors</div>
+          </div>
+          <div class="mood-controls-grid">
+            <div class="mood-control-item">
+              <div class="mood-label">
+                <span>Energy Vector</span>
+                <span class="mood-val" id="valEnergy">60% (Moderate)</span>
+              </div>
+              <input type="range" class="mood-slider" id="sliderEnergy" min="0" max="100" value="60">
+              <div class="mood-ticks"><span>Chill / Acoustic</span><span>Energetic / Hype</span></div>
+            </div>
+
+            <div class="mood-control-item">
+              <div class="mood-label">
+                <span>Valence (Positivity)</span>
+                <span class="mood-val" id="valValence">50% (Balanced)</span>
+              </div>
+              <input type="range" class="mood-slider" id="sliderValence" min="0" max="100" value="50">
+              <div class="mood-ticks"><span>Melancholic</span><span>Euphoric / Happy</span></div>
+            </div>
+
+            <div class="mood-control-item">
+              <div class="mood-label">
+                <span>Target Tempo (BPM)</span>
+                <span class="mood-val" id="valBpm">110 BPM</span>
+              </div>
+              <input type="range" class="mood-slider" id="sliderBpm" min="60" max="180" value="110">
+              <div class="mood-ticks"><span>60 BPM</span><span>180 BPM</span></div>
+            </div>
+          </div>
+          <div style="margin-top:20px; display:flex; justify-content:flex-end;">
+            <button class="sync-cta" id="generateMoodBtn">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"/></svg>
+              Generate AI Mood Set
+            </button>
+          </div>
+        </div>
+
+        <div class="hybrid-playlist" id="moodPlaylistSection" style="display:none; margin-top:24px;">
+          <div class="hybrid-head">
+            <div class="hybrid-art" style="background:linear-gradient(135deg,#00f2fe,#4facfe); color:#000;">🎧</div>
+            <div>
+              <div class="hybrid-title" id="moodSetTitle">AI Mood DJ Set</div>
+              <div class="hybrid-sub" id="moodSetSub">Matched by vector distance</div>
+            </div>
+          </div>
+          <div class="hybrid-tracks" id="moodTracksList"></div>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ============ NOW PLAYING BAR ============ -->
+  <div class="now-playing">
+    <div class="np-track">
+      <div class="np-art" id="npArt">🎧</div>
+      <div class="np-meta">
+        <div class="np-name" id="npName">Nothing playing</div>
+        <div class="np-artist" id="npArtist">Pick a track to start</div>
+      </div>
+      <svg class="np-like" id="npLike" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg>
+    </div>
+    <div class="np-center">
+      <div class="np-controls">
+        <button title="Shuffle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 3h5v5M4 20L21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg></button>
+        <button title="Previous"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 5h2v14H6zM20 5L9 12l11 7V5z"/></svg></button>
+        <button class="np-play" id="npPlayBtn"><svg id="npPlayIcon" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></button>
+        <button title="Next"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M18 5h-2v14h2zM4 5l11 7-11 7V5z"/></svg></button>
+        <button title="Repeat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 1l4 4-4 4M3 11V9a4 4 0 0 1 4-4h14M7 23l-4-4 4-4M21 13v2a4 4 0 0 1-4 4H3"/></svg></button>
+      </div>
+      <div class="np-progress">
+        <div class="np-time" id="npElapsed">0:00</div>
+        <div class="np-bar"><div class="np-bar-fill" id="npBarFill"></div></div>
+        <div class="np-time" id="npDuration">0:00</div>
+      </div>
+    </div>
+    <div class="np-right">
+      <svg id="studioToggleBtn" title="Sonic Studio & EQ" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12h3l2-7 4 14 4-14 2 7h3"/></svg>
+      <svg id="lyricsToggleBtn" title="Lyrics" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="6" width="14" height="12" rx="2"/><path d="M16 10l6-4v12l-6-4"/></svg>
+      <svg id="volMuteBtn" title="Mute" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M19 5a9 9 0 010 14M15.5 8.5a5 5 0 010 7"/></svg>
+      <div class="vol-bar" id="volBar"><div class="vol-fill" id="volFill"></div></div>
+    </div>
+  </div>
+
+  <div class="lyrics-panel" id="lyricsPanel">
+    <button class="lyrics-close" id="lyricsCloseBtn" aria-label="Close lyrics">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+    </button>
+    <div class="lyrics-inner">
+      <div class="lyrics-art" id="lyricsArt"></div>
+      <div class="lyrics-meta">
+        <div class="lyrics-title" id="lyricsTitle">—</div>
+        <div class="lyrics-artist" id="lyricsArtist">—</div>
+      </div>
+      <div class="lyrics-scroll">
+        <div class="lyrics-empty" id="lyricsEmpty"></div>
+        <div class="lyrics-lines" id="lyricsLines"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="/audioEngine.js"></script>
+<script src="/app.js"></script>
+</body>
+</html>
